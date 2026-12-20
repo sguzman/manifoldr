@@ -235,3 +235,11 @@ Manifold documentation: https://docs.manifold.markets/api
 - The central MCP HTTP server is public, read-only, and unauthenticated; LAN exposure must be limited to trusted hosts. No authenticated MCP tools or trades are exposed.
 
 See [ROADMAP.md](ROADMAP.md), [SECURITY.md](SECURITY.md) and [CHANGELOG.md](CHANGELOG.md).
+
+## Nix
+
+The flake exports `packages.x86_64-linux.default` and
+`checks.x86_64-linux.mcp-smoke`. Build with `nix build` and verify with
+`nix flake check`. The package runs Cargo tests; the smoke check starts an
+isolated loopback server and checks MCP initialization and tool discovery.
+The flake does not install, enable or restart a systemd service.
